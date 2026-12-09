@@ -49,3 +49,7 @@ All CLI flags can also be set via environment variables:
 ```bash
 cargo test
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

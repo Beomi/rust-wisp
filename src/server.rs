@@ -48,20 +48,17 @@ pub async fn serve(listener: TcpListener, config: ServerConfig) -> std::io::Resu
                 }
 
                 // Per Wisp v2 spec, presence of `Sec-WebSocket-Protocol` triggers Wisp v2 handshake.
-                if let Some(proto_hdr) = req.headers().get(header::SEC_WEBSOCKET_PROTOCOL) {
-                    if let Ok(proto_str) = proto_hdr.to_str() {
-                        if let Some(first_proto) = proto_str
-                            .split(',')
-                            .map(str::trim)
-                            .find(|s| !s.is_empty())
-                        {
-                            if let Ok(val) = HeaderValue::from_str(first_proto) {
-                                resp.headers_mut()
-                                    .insert(header::SEC_WEBSOCKET_PROTOCOL, val);
-                                is_v2_cb.store(true, Ordering::Relaxed);
-                            }
-                        }
-                    }
+                if let Some(proto_hdr) = req.headers().get(header::SEC_WEBSOCKET_PROTOCOL)
+                    && let Ok(proto_str) = proto_hdr.to_str()
+                    && let Some(first_proto) = proto_str
+                        .split(',')
+                        .map(str::trim)
+                        .find(|s| !s.is_empty())
+                    && let Ok(val) = HeaderValue::from_str(first_proto)
+                {
+                    resp.headers_mut()
+                        .insert(header::SEC_WEBSOCKET_PROTOCOL, val);
+                    is_v2_cb.store(true, Ordering::Relaxed);
                 }
 
                 Ok(resp)
