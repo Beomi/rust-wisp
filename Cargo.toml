@@ -1,6 +1,6 @@
 [package]
 name = "rust-wisp"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "A fast, spec-compliant Wisp (v1 & v2) WebSocket multiplexing proxy server in Rust"
