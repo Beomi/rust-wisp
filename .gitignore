@@ -1,0 +1,17 @@
+# Build artifacts
+/target
+**/*.rs.bk
+*.pdb
+
+# Environment files
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
